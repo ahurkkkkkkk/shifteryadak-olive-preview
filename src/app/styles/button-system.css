@@ -1,0 +1,326 @@
+/* Author: @mabae / ahura — Deterministic 3-Tier Responsive Button System */
+
+/* Base interactive safety across all non-admin storefront controls */
+body:not(.admin-body) button,
+body:not(.admin-body) a {
+  max-width: 100%;
+}
+
+/* Tier 2: Standard Action Buttons (overrides globals.css L7881 oversized 48px/22px rule) */
+.shopping-primary-button,
+.shifter-cool-btn,
+.demo-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 42px !important;
+  height: auto !important;
+  padding: 9px 16px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--olive-700) !important;
+  background: var(--olive-700) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  box-shadow: 0 2px 6px rgba(34, 44, 27, 0.14) !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  white-space: nowrap;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.shopping-primary-button:hover:not(:disabled),
+.shifter-cool-btn:hover:not(:disabled),
+.demo-button:hover:not(:disabled) {
+  background: var(--olive-800) !important;
+  border-color: var(--olive-800) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 18px -6px rgba(51, 68, 32, 0.35) !important;
+}
+
+.shopping-primary-button:active:not(:disabled),
+.shifter-cool-btn:active:not(:disabled),
+.demo-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97) !important;
+}
+
+.shopping-primary-button:disabled,
+.shifter-cool-btn:disabled,
+.demo-button:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.shopping-secondary-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 40px !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  line-height: 1.3 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+.shopping-secondary-button:hover:not(:disabled) {
+  border-color: var(--olive-600) !important;
+  background: var(--olive-lime-soft) !important;
+  color: var(--olive-800) !important;
+  transform: translateY(-1px);
+}
+
+/* Tier 1: Compact Product Card Buttons + Zero Price/Button Collision */
+.shopping-product-card,
+.search-product-card,
+.catalog-product-card,
+.sss-product-card,
+.olive-product-card {
+  container-type: inline-size;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden;
+}
+
+.shopping-product-card .cart-add-wrap,
+.search-product-card .cart-add-wrap,
+.catalog-product-card .cart-add-wrap,
+.sss-product-card .cart-add-wrap,
+.olive-product-card .cart-add-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.shopping-product-card .demo-button,
+.search-product-card .demo-button,
+.catalog-product-card .demo-button,
+.sss-product-card .demo-button,
+.olive-product-card .demo-button,
+.shopping-product-card .shifter-cool-btn,
+.sss-product-card .shifter-cool-btn {
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 6px 11px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  gap: 5px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shopping-product-footer,
+.sss-product-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Prevent price / button collision on intermediate tablet (~630px) & narrow mobile cards */
+@container (max-width: 255px) {
+  .shopping-product-footer,
+  .sss-product-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .shopping-product-footer .shopping-product-actions,
+  .shopping-product-footer .cart-add-wrap:not(.shifter-cart-stepper-group),
+  .sss-product-footer .cart-add-wrap:not(.shifter-cart-stepper-group),
+  .shopping-product-footer .cart-add-wrap:not(.shifter-cart-stepper-group) .demo-button,
+  .sss-product-footer .cart-add-wrap:not(.shifter-cart-stepper-group) .demo-button {
+    width: 100% !important;
+  }
+
+  .shopping-product-card .demo-button,
+  .sss-product-card .demo-button {
+    min-height: 35px !important;
+    height: 35px !important;
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+  }
+}
+
+/* Fallback media query for browsers/contexts where container queries are secondary */
+@media (max-width: 840px) {
+  .shopping-product-footer,
+  .sss-product-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .shopping-product-footer .shopping-product-actions,
+  .shopping-product-footer .cart-add-wrap:not(.shifter-cart-stepper-group),
+  .sss-product-footer .cart-add-wrap:not(.shifter-cart-stepper-group),
+  .shopping-product-footer .cart-add-wrap:not(.shifter-cart-stepper-group) .demo-button,
+  .sss-product-footer .cart-add-wrap:not(.shifter-cart-stepper-group) .demo-button {
+    width: 100% !important;
+  }
+}
+
+/* Compact Inline Stepper + Add to Cart (Mockup Bestseller Card & PDP Buy Box) */
+.cart-add-wrap.shifter-cart-stepper-group,
+.shifter-cart-stepper-group {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.shifter-inline-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  min-width: 82px;
+  max-width: 94px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.shifter-inline-stepper button {
+  width: 26px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--page-bg);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.shifter-inline-stepper button:hover:not(:disabled) {
+  background: var(--olive-lime-soft);
+  color: var(--olive-800);
+}
+
+.shifter-inline-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.shifter-inline-stepper span {
+  min-width: 22px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.shifter-cart-stepper-group .demo-button {
+  width: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+/* PDP Buy Box Large Stepper + CTA */
+.shifter-pdp-buy-box .shifter-cart-stepper-group .demo-button,
+.shifter-pdp-card .shifter-cart-stepper-group .demo-button {
+  min-height: 44px !important;
+  height: 44px !important;
+  font-size: 13.5px !important;
+}
+
+.shifter-pdp-buy-box .shifter-inline-stepper,
+.shifter-pdp-card .shifter-inline-stepper {
+  height: 44px;
+  min-width: 102px;
+  max-width: 116px;
+}
+
+.shifter-pdp-buy-box .shifter-inline-stepper button,
+.shifter-pdp-card .shifter-inline-stepper button {
+  width: 32px;
+  height: 36px;
+}
+
+/* Tier 3: Large Checkout / Search Submit CTAs */
+.cart-checkout-button,
+.shifter-checkout-submit-btn {
+  min-height: 46px !important;
+  padding: 11px 22px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+}
+
+/* Fix stretched PDP purchase counter pill */
+.shifter-pdp-purchase-badge,
+[aria-label*="تعداد فروش ثبت شده"] {
+  width: fit-content !important;
+  max-width: 100% !important;
+  align-self: flex-start !important;
+  display: inline-flex !important;
+}
+
+/* Prevent horizontal chip overflow on narrow mobile viewports */
+.sss-chips {
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.sss-chips-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+@media (max-width: 480px) {
+  .shopping-product-card .demo-button,
+  .sss-product-card .demo-button,
+  .olive-product-card .demo-button {
+    min-height: 34px !important;
+    height: 34px !important;
+    font-size: 11.5px !important;
+    padding: 5px 8px !important;
+  }
+
+  .shifter-inline-stepper {
+    height: 34px;
+    min-width: 76px;
+  }
+
+  .shifter-inline-stepper button {
+    width: 24px;
+    height: 28px;
+  }
+}

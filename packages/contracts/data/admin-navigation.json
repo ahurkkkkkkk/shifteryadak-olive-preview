@@ -1,0 +1,187 @@
+[
+  {
+    "group": "فروشگاه",
+    "items": [
+      {
+        "key": "dashboard",
+        "title": "پیشخوان",
+        "path": "/admin"
+      },
+      {
+        "key": "products",
+        "title": "محصولات و قیمت‌گذاری",
+        "path": "/admin/products"
+      },
+      {
+        "key": "taxonomy",
+        "title": "دسته‌ها و برندها",
+        "path": "/admin/catalog-taxonomy"
+      },
+      {
+        "key": "orders",
+        "title": "سفارش‌ها و استردادها",
+        "path": "/admin/orders"
+      },
+      {
+        "key": "customers",
+        "title": "مشتریان",
+        "path": "/admin/customers"
+      },
+      {
+        "key": "shipping",
+        "title": "حمل و نقل",
+        "path": "/admin/shipping"
+      },
+      {
+        "key": "tapin",
+        "title": "تاپین (ارسال و رهگیری)",
+        "path": "/admin/tapin"
+      },
+      {
+        "key": "reviews",
+        "title": "دیدگاه‌ها و امتیازها",
+        "path": "/admin/reviews"
+      },
+      {
+        "key": "promotions",
+        "title": "تخفیف‌ها و باشگاه مشتریان",
+        "path": "/admin/promotions"
+      },
+      {
+        "key": "payments",
+        "title": "درگاه‌های پرداخت",
+        "path": "/admin/payments"
+      }
+    ]
+  },
+  {
+    "group": "کاتالوگ و رشد",
+    "items": [
+      {
+        "key": "imports",
+        "title": "درون‌ریزی اکسل و CSV",
+        "path": "/admin/imports"
+      },
+      {
+        "key": "catalog-jobs",
+        "title": "قیمت‌گذاری و همگام‌سازی",
+        "path": "/admin/catalog-jobs"
+      },
+      {
+        "key": "source-markups",
+        "title": "درصد سود منابع",
+        "path": "/admin/source-markups"
+      },
+      {
+        "key": "product-markups",
+        "title": "درصد سود تکی کالاها",
+        "path": "/admin/product-markups"
+      },
+      {
+        "key": "bulk-price-ops",
+        "title": "تغییر قیمت دسته‌جمعی",
+        "path": "/admin/bulk-price-ops"
+      },
+      {
+        "key": "live-scrapers",
+        "title": "اسکرپرهای زنده",
+        "path": "/admin/live-scrapers"
+      },
+      {
+        "key": "workbook-preview",
+        "title": "پیش‌نمایش اکسل",
+        "path": "/admin/workbook-preview"
+      },
+      {
+        "key": "price-diagnostics",
+        "title": "عیب‌یابی قیمت‌ها",
+        "path": "/admin/price-diagnostics"
+      },
+      {
+        "key": "discount-campaigns",
+        "title": "تخفیف صوری و واقعی",
+        "path": "/admin/discount-campaigns"
+      },
+      {
+        "key": "cookma-hash-import",
+        "title": "لیست هش کوکما",
+        "path": "/admin/cookma-hash-import"
+      },
+      {
+        "key": "markup-tiers",
+        "title": "پله‌های درصد سود",
+        "path": "/admin/markup-tiers"
+      },
+      {
+        "key": "search",
+        "title": "جستجوی هوشمند",
+        "path": "/admin/search"
+      },
+      {
+        "key": "content",
+        "title": "برگه‌ها و نوشته‌ها",
+        "path": "/admin/content"
+      },
+      {
+        "key": "media",
+        "title": "کتابخانه رسانه",
+        "path": "/admin/media"
+      },
+      {
+        "key": "seo",
+        "title": "سئو و تغییر مسیر",
+        "path": "/admin/seo"
+      },
+      {
+        "key": "analytics",
+        "title": "گزارش‌ها و سود",
+        "path": "/admin/analytics"
+      }
+    ]
+  },
+  {
+    "group": "پیام‌رسانی",
+    "items": [
+      {
+        "key": "sms",
+        "title": "تنظیمات پیامک و ایمیل",
+        "path": "/admin/sms"
+      }
+    ]
+  },
+  {
+    "group": "سامانه",
+    "items": [
+      {
+        "key": "plugins",
+        "title": "افزونه‌ها و ماژول‌ها",
+        "path": "/admin/plugins"
+      },
+      {
+        "key": "security",
+        "title": "امنیت و دسترسی",
+        "path": "/admin/security"
+      },
+      {
+        "key": "performance",
+        "title": "کارایی و کش",
+        "path": "/admin/performance"
+      },
+      {
+        "key": "settings",
+        "title": "تنظیمات عمومی",
+        "path": "/admin/settings"
+      },
+      {
+        "key": "site-health",
+        "title": "سلامت سایت",
+        "path": "/admin/site-health"
+      },
+      {
+        "key": "backups",
+        "title": "پشتیبان‌گیری و بازیابی",
+        "path": "/admin/backups"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1271 @@
+/* Author: @mabae / ahura — Olive Homepage Storefront Layout (Desktop & Mobile Mockup Fidelity) */
+
+.olive-home-shell {
+  width: min(1320px, calc(100% - 28px));
+  max-width: 100%;
+  margin: 14px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.olive-home-shell > * {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .olive-home-shell {
+    width: calc(100% - 20px);
+    margin-top: 10px;
+    gap: 18px;
+  }
+}
+
+/* ==========================================================================
+   1. HERO CAROUSEL BANNER (Dark Olive Forest + Lime Accent + Curved Edge)
+   ========================================================================== */
+
+.olive-hero-section {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--olive-950);
+  min-height: clamp(320px, 34vw, 430px);
+  box-shadow: 0 22px 46px -22px rgba(23, 30, 19, 0.48);
+  isolation: isolate;
+}
+
+.olive-hero-slide {
+  position: relative;
+  width: 100%;
+  min-height: clamp(320px, 34vw, 430px);
+  display: flex;
+  align-items: center;
+  padding: clamp(32px, 4.5vw, 56px) 72px;
+  box-sizing: border-box;
+}
+
+.olive-hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.olive-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(23, 30, 19, 0.14) 0%,
+    rgba(23, 30, 19, 0.56) 48%,
+    rgba(23, 30, 19, 0.9) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.olive-hero-copy {
+  max-width: 540px;
+  display: grid;
+  gap: 10px;
+  z-index: 2;
+}
+
+.olive-hero-headline {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(24px, 3.6vw, 44px);
+  font-weight: 900;
+  line-height: 1.32;
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
+
+.olive-hero-headline strong {
+  display: block;
+  color: var(--olive-lime-bright);
+  font-weight: 900;
+}
+
+.olive-hero-subtitle {
+  margin: 2px 0 8px;
+  color: #e2e8d8;
+  font-size: clamp(14px, 1.5vw, 19px);
+  font-weight: 600;
+}
+
+.olive-hero-cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--olive-lime);
+  color: var(--olive-950) !important;
+  font-size: 13.5px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgba(156, 193, 67, 0.65);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.olive-hero-cta:hover {
+  background: var(--olive-lime-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(168, 204, 78, 0.78);
+}
+
+.olive-hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(23, 30, 19, 0.52);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.olive-hero-arrow:hover {
+  background: var(--olive-700);
+}
+
+.olive-hero-arrow.is-next {
+  left: 14px;
+}
+
+.olive-hero-arrow.is-prev {
+  right: 14px;
+}
+
+.olive-hero-dots {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.olive-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.olive-hero-dot.is-active {
+  width: 24px;
+  background: var(--olive-lime-bright);
+}
+
+.olive-hero-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 26px;
+  z-index: 3;
+  pointer-events: none;
+  color: var(--page-bg);
+}
+
+@media (max-width: 960px) {
+  .olive-hero-section,
+  .olive-hero-slide {
+    min-height: 250px;
+    border-radius: 20px;
+  }
+
+  .olive-hero-slide {
+    padding: 24px 20px 36px;
+  }
+
+  .olive-hero-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .olive-hero-section,
+  .olive-hero-slide {
+    min-height: 235px;
+    border-radius: 18px;
+  }
+
+  .olive-hero-slide {
+    padding: 20px 16px 34px;
+  }
+
+  .olive-hero-bg-img {
+    object-position: 22% center;
+  }
+
+  .olive-hero-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(23, 30, 19, 0.24) 0%,
+      rgba(23, 30, 19, 0.68) 54%,
+      rgba(23, 30, 19, 0.92) 100%
+    );
+  }
+
+  .olive-hero-dots {
+    bottom: 18px;
+  }
+}
+
+/* ==========================================================================
+   2. CIRCULAR QUICK CATEGORIES + STORIES CIRCLE
+   ========================================================================== */
+
+.olive-circles-section {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.olive-circles-track {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 4px 10px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+@media (max-width: 1024px) {
+  .olive-circles-track {
+    justify-content: flex-start;
+  }
+}
+
+.olive-circles-track::-webkit-scrollbar {
+  display: none;
+}
+
+.olive-circle-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  scroll-snap-align: start;
+  min-width: 78px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.olive-circle-item:hover {
+  transform: translateY(-4px);
+}
+
+.olive-circle-ring {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--olive-700) 0%, var(--olive-500) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px -8px rgba(51, 68, 32, 0.38);
+}
+
+.olive-circle-item.is-story .olive-circle-ring {
+  background: linear-gradient(135deg, var(--olive-lime) 0%, var(--olive-700) 100%);
+}
+
+.olive-circle-item.is-more .olive-circle-ring {
+  background: var(--border-strong);
+}
+
+.olive-circle-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.olive-circle-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.olive-circle-item.is-story .olive-circle-inner {
+  padding: 0;
+}
+
+.olive-circle-item.is-story .olive-circle-inner img {
+  object-fit: cover;
+}
+
+.olive-circle-label {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--ink);
+  white-space: nowrap;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .olive-circles-track {
+    gap: 10px;
+  }
+
+  .olive-circle-item {
+    min-width: 64px;
+    gap: 6px;
+  }
+
+  .olive-circle-ring {
+    width: 58px;
+    height: 58px;
+    padding: 2.5px;
+  }
+
+  .olive-circle-label {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   3. DUAL SEARCH BAR + EXPANDABLE FITMENT TRAY
+   ========================================================================== */
+
+.olive-search-deck {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.olive-dual-search-bar {
+  background: var(--olive-lime-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 8px 22px -14px rgba(51, 68, 32, 0.25);
+}
+
+.olive-pill-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--olive-700);
+  background: var(--olive-700);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.olive-pill-action-btn:hover {
+  background: var(--olive-800);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -4px rgba(51, 68, 32, 0.38);
+}
+
+.olive-pill-action-btn.is-open {
+  background: var(--olive-900);
+  border-color: var(--olive-lime);
+}
+
+.olive-center-search-form {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  gap: 8px;
+  min-width: 0;
+}
+
+.olive-center-search-form:focus-within {
+  border-color: var(--olive-600);
+  box-shadow: 0 0 0 3px rgba(85, 109, 48, 0.14);
+}
+
+.olive-center-search-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.olive-center-search-submit {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--olive-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.olive-center-search-submit:hover {
+  background: var(--olive-lime-soft);
+}
+
+@media (max-width: 768px) {
+  .olive-dual-search-bar {
+    border-radius: 18px;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .olive-pill-action-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .olive-pill-action-btn span {
+    display: none;
+  }
+
+  .olive-center-search-form {
+    height: 42px;
+    border-radius: 12px;
+    padding: 0 10px 0 4px;
+  }
+
+  .olive-center-search-form input {
+    font-size: 12px;
+  }
+}
+
+/* Expandable Fitment Tray */
+.olive-fitment-tray {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 14px 32px -16px rgba(29, 37, 24, 0.16);
+}
+
+.olive-fitment-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.olive-fitment-tray-head strong {
+  font-size: 14px;
+  font-weight: 850;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.olive-fitment-tray-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.olive-fitment-select {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--page-bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .olive-fitment-tray-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   4. TRUST STRIP (4 Features with Dividers)
+   ========================================================================== */
+
+.olive-trust-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.olive-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 10px;
+  position: relative;
+}
+
+.olive-trust-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 1px;
+  background: var(--border);
+}
+
+.olive-trust-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--olive-lime-soft);
+  color: var(--olive-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.olive-trust-copy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 850;
+  color: var(--ink);
+}
+
+.olive-trust-copy span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 1024px) {
+  .olive-trust-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+    padding: 14px;
+  }
+
+  .olive-trust-item {
+    justify-content: flex-start;
+    padding: 4px 6px;
+  }
+
+  .olive-trust-item:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .olive-trust-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 12px 6px;
+    gap: 4px;
+  }
+
+  .olive-trust-item {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 6px;
+    padding: 4px 2px;
+  }
+
+  .olive-trust-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .olive-trust-copy strong {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .olive-trust-copy span {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   5. SECTION HEADERS & PRODUCT CATEGORIES CAROUSEL
+   ========================================================================== */
+
+.olive-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.olive-section-title {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 900;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.olive-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--olive-700);
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.olive-carousel-wrap {
+  position: relative;
+}
+
+.olive-carousel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 4px 2px 8px;
+  scrollbar-width: none;
+}
+
+.olive-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.olive-cat-card {
+  flex: 0 0 144px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  scroll-snap-align: start;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.olive-cat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--olive-600);
+  box-shadow: 0 12px 24px -14px rgba(51, 68, 32, 0.28);
+}
+
+.olive-cat-thumb {
+  width: 96px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.olive-cat-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.olive-cat-card span {
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink);
+}
+
+.olive-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(29, 37, 24, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.olive-carousel-arrow:hover {
+  background: var(--olive-700);
+  color: #ffffff;
+  border-color: var(--olive-700);
+}
+
+.olive-carousel-arrow.is-next {
+  left: -10px;
+}
+
+.olive-carousel-arrow.is-prev {
+  right: -10px;
+}
+
+@media (max-width: 1024px) {
+  .olive-carousel-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .olive-cat-card {
+    flex: 0 0 104px;
+    padding: 10px 6px;
+    border-radius: 13px;
+  }
+
+  .olive-cat-thumb {
+    width: 70px;
+    height: 60px;
+  }
+
+  .olive-cat-card span {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   6. BEST SELLERS GRID (4-Col Desktop, Clean Cards with Diagonal Ribbon + Stepper)
+   ========================================================================== */
+
+.olive-bestsellers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1120px) {
+  .olive-bestsellers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .olive-bestsellers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .olive-bestsellers-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.olive-product-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.olive-product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--olive-600);
+  box-shadow: 0 16px 34px -16px rgba(51, 68, 32, 0.26);
+}
+
+.olive-card-wish-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.olive-card-wish-btn:hover,
+.olive-card-wish-btn.is-active {
+  color: #dc2626;
+  border-color: #fecaca;
+  transform: scale(1.06);
+}
+
+/* Diagonal Olive-Green Discount Ribbon (Top-Left Corner) */
+.olive-discount-ribbon {
+  position: absolute;
+  top: 14px;
+  left: -30px;
+  z-index: 3;
+  width: 112px;
+  padding: 3px 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--olive-700) 0%, var(--olive-500) 100%);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 850;
+  transform: rotate(-42deg);
+  box-shadow: 0 4px 10px rgba(34, 44, 27, 0.25);
+  pointer-events: none;
+}
+
+.olive-product-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.olive-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.olive-product-card:hover .olive-product-thumb img {
+  transform: scale(1.04);
+}
+
+.olive-product-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.65;
+  color: var(--ink);
+  min-height: 43px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.olive-product-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.olive-product-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.olive-price-now {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.olive-price-now small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-inline-start: 3px;
+}
+
+.olive-price-was {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* ==========================================================================
+   7. MID-PAGE DARK PROMO BANNER
+   ========================================================================== */
+
+.olive-promo-banner {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--olive-900);
+  min-height: 112px;
+  padding: 22px clamp(20px, 4vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  isolation: isolate;
+  box-shadow: 0 18px 38px -20px rgba(23, 30, 19, 0.55);
+}
+
+.olive-promo-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.5s ease;
+}
+
+.olive-promo-banner:hover .olive-promo-banner-img {
+  transform: scale(1.03);
+}
+
+.olive-promo-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23, 30, 19, 0.85) 0%, rgba(34, 44, 27, 0.72) 55%, rgba(23, 30, 19, 0.88) 100%);
+  z-index: -1;
+}
+
+.olive-promo-copy h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(18px, 2.3vw, 25px);
+  font-weight: 900;
+}
+
+.olive-promo-copy p {
+  margin: 4px 0 0;
+  color: #dbe3d0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   8. BRANDS & PARTNER COMPANIES STRIPS
+   ========================================================================== */
+
+.olive-brands-pill-bar {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 12px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (max-width: 1024px) {
+  .olive-brands-pill-bar {
+    padding: 12px 16px;
+    justify-content: flex-start;
+  }
+}
+
+.olive-brands-pill-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.olive-brand-chip {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.olive-brand-chip:hover {
+  background: var(--olive-lime-soft);
+  transform: translateY(-2px);
+}
+
+.olive-partners-bar {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+.olive-partner-mark {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.olive-partner-mark:hover {
+  color: var(--olive-800);
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .olive-promo-banner {
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
+  .olive-brands-pill-bar {
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+
+  .olive-brand-chip {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+
+  .olive-partners-bar {
+    padding: 12px 14px;
+    gap: 12px 18px;
+  }
+}
+
+/* ==========================================================================
+   OLIVE STORIES MODAL (Combined Feature)
+   ========================================================================== */
+
+.olive-story-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(23, 30, 19, 0.8);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.olive-story-viewer {
+  position: relative;
+  width: min(380px, 94vw);
+  aspect-ratio: 9 / 16;
+  max-height: 86vh;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--olive-950);
+  border: 2px solid var(--olive-600);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.olive-story-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.olive-story-top {
+  position: relative;
+  z-index: 3;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(23, 30, 19, 0.8) 0%, transparent 100%);
+  display: grid;
+  gap: 10px;
+}
+
+.olive-story-bars {
+  display: grid;
+  gap: 4px;
+}
+
+.olive-story-bar-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.olive-story-bar-fill {
+  height: 100%;
+  background: var(--olive-lime-bright);
+  transition: width 0.2s linear;
+}
+
+.olive-story-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.olive-story-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.olive-story-user img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--olive-lime);
+  object-fit: cover;
+  background: #ffffff;
+}
+
+.olive-story-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(23, 30, 19, 0.55);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.olive-story-nav.is-prev {
+  right: 10px;
+}
+
+.olive-story-nav.is-next {
+  left: 10px;
+}
+
+.olive-story-bottom {
+  position: relative;
+  z-index: 3;
+  padding: 20px 16px;
+  background: linear-gradient(0deg, rgba(23, 30, 19, 0.85) 0%, transparent 100%);
+  display: flex;
+  justify-content: center;
+}
+
+.olive-story-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--olive-lime);
+  color: var(--olive-950);
+  font-size: 13.5px;
+  font-weight: 900;
+  text-decoration: none;
+}

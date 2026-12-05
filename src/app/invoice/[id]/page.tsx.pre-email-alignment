@@ -1,0 +1,178 @@
+import { cookies } from "next/headers";
+import { notFound, redirect } from "next/navigation";
+import { checkUserSectionAccess, verifyAdminToken } from "@/lib/admin-auth";
+import { formatPublicOrderNumber } from "@/lib/order-number";
+import { formatPriceToman, toPersianDigits } from "@/lib/persian-format";
+import PrintButton from "./print-button";
+import styles from "./invoice.module.css";
+
+export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "فاکتور سفارش | شیفتر یدک",
+  robots: { index: false, follow: false },
+};
+
+type InvoiceLine = {
+  productId?: string;
+  name?: string;
+  sku?: string;
+  quantity?: number;
+  unitPriceToman?: number;
+  lineTotalToman?: number;
+};
+
+type InvoiceOrder = {
+  id: string;
+  orderNumber?: string;
+  customer?: string;
+  email?: string;
+  buyerEmail?: string;
+  phone?: string;
+  status?: string;
+  totalToman?: number;
+  subtotalToman?: number;
+  shippingCostToman?: number;
+  discountToman?: number;
+  paymentMethod?: string;
+  shippingMethod?: string;
+  trackingCode?: string;
+  createdAt?: string;
+  delivery?: {
+    recipientName?: string;
+    phone?: string;
+    email?: string;
+    province?: string;
+    city?: string;
+    address?: string;
+    postalCode?: string;
+  };
+  items?: InvoiceLine[];
+};
+
+function persianDate(value?: string): string {
+  if (!value) return "ثبت نشده";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "ثبت نشده";
+  return new Intl.DateTimeFormat("fa-IR", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: "Asia/Tehran",
+  }).format(date);
+}
+
+async function loadOrder(orderId: string): Promise<InvoiceOrder | null> {
+  const apiBase = (process.env.SHIFTERY_API_BASE_URL || "http://127.0.0.1:8787").replace(/\/$/, "");
+  const query = new URLSearchParams({ q: orderId, page: "1", limit: "200" });
+  const response = await fetch(`${apiBase}/api/v1/admin/orders?${query.toString()}`, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Error("order_service_unavailable");
+  const payload = (await response.json()) as { items?: InvoiceOrder[] };
+  const orders = Array.isArray(payload.items) ? payload.items : [];
+  return orders.find((order) => order.id === orderId || order.orderNumber === orderId) ?? null;
+}
+
+export default async function InvoicePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const token = (await cookies()).get("shifter_admin_session")?.value;
+  const session = token ? verifyAdminToken(token) : null;
+  if (!session) redirect("/admin/login");
+  if (!checkUserSectionAccess(session, "orders")) redirect("/admin/access-denied");
+
+  let order: InvoiceOrder | null;
+  try {
+    order = await loadOrder(id);
+  } catch {
+    return (
+      <main className={styles.page} dir="rtl">
+        <section className={styles.unavailable} role="alert">
+          دریافت اطلاعات فاکتور از سامانه سفارش‌ها موقتاً ممکن نیست. لطفاً دوباره تلاش کنید.
+        </section>
+      </main>
+    );
+  }
+  if (!order) notFound();
+
+  const address = [order.delivery?.province, order.delivery?.city, order.delivery?.address]
+    .map((part) => part?.trim())
+    .filter(Boolean)
+    .join("، ");
+  const buyerEmail = order.email || order.buyerEmail || order.delivery?.email;
+
+  return (
+    <main className={styles.page} dir="rtl">
+      <div className={styles.actions}>
+        <a href="/admin/orders" className={styles.back}>بازگشت به سفارش‌ها</a>
+        <PrintButton />
+      </div>
+      <article className={styles.invoice}>
+        <header className={styles.header}>
+          <div>
+            <p className={styles.eyebrow}>فروشگاه اینترنتی شیفتر یدک</p>
+            <h1>فاکتور سفارش</h1>
+          </div>
+          <div className={styles.numberBlock}>
+            <span>شماره سفارش</span>
+            <strong dir="ltr">{formatPublicOrderNumber(order.orderNumber, order.id)}</strong>
+            <time>{persianDate(order.createdAt)}</time>
+          </div>
+        </header>
+
+        <section className={styles.customerGrid} aria-label="اطلاعات خریدار و ارسال">
+          <div className={styles.infoCard}>
+            <h2>خریدار</h2>
+            <p>{order.delivery?.recipientName || order.customer || "ثبت نشده"}</p>
+            <p dir="ltr">{order.delivery?.phone || order.phone || ""}</p>
+            {buyerEmail ? <p dir="ltr">{buyerEmail}</p> : null}
+          </div>
+          <div className={styles.infoCard}>
+            <h2>نشانی تحویل</h2>
+            <p>{address || "ثبت نشده"}</p>
+            <p>کد پستی: <span dir="ltr">{order.delivery?.postalCode || "ثبت نشده"}</span></p>
+            {order.trackingCode ? <p>کد رهگیری: <span dir="ltr">{order.trackingCode}</span></p> : null}
+          </div>
+        </section>
+
+        <section className={styles.tableWrap} aria-label="اقلام سفارش">
+          <table>
+            <thead>
+              <tr><th>شرح کالا</th><th>شناسه</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th></tr>
+            </thead>
+            <tbody>
+              {(order.items || []).map((item, index) => {
+                const quantity = Math.max(1, Number(item.quantity) || 1);
+                const unitPrice = Number(item.unitPriceToman) || 0;
+                const lineTotal = Number(item.lineTotalToman) || unitPrice * quantity;
+                return (
+                  <tr key={`${item.productId || item.sku || index}-${index}`}>
+                    <td>{item.name || "کالای سفارش"}</td>
+                    <td dir="ltr">{item.sku || item.productId || "-"}</td>
+                    <td>{toPersianDigits(quantity)}</td>
+                    <td>{formatPriceToman(unitPrice)}</td>
+                    <td>{formatPriceToman(lineTotal)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+
+        <section className={styles.footerGrid}>
+          <div className={styles.paymentInfo}>
+            <p>روش پرداخت: <strong>{order.paymentMethod || "ثبت نشده"}</strong></p>
+            <p>روش ارسال: <strong>{order.shippingMethod || "ثبت نشده"}</strong></p>
+            <p>وضعیت سفارش: <strong>{order.status || "ثبت نشده"}</strong></p>
+          </div>
+          <dl className={styles.totals}>
+            <div><dt>جمع کالاها</dt><dd>{formatPriceToman(Number(order.subtotalToman) || 0)}</dd></div>
+            <div><dt>هزینه ارسال</dt><dd>{formatPriceToman(Number(order.shippingCostToman) || 0)}</dd></div>
+            <div><dt>تخفیف</dt><dd>{formatPriceToman(Number(order.discountToman) || 0)}</dd></div>
+            <div className={styles.payable}><dt>مبلغ پرداخت‌شده / قابل پرداخت</dt><dd>{formatPriceToman(Number(order.totalToman) || 0)}</dd></div>
+          </dl>
+        </section>
+        <p className={styles.note}>این فاکتور بر اساس اطلاعات ثبت‌شده برای سفارش صادر شده است.</p>
+      </article>
+    </main>
+  );
+}
