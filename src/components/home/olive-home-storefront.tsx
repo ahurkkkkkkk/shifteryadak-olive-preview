@@ -810,7 +810,6 @@ export default function OliveHomeStorefront({
                       alt={cat.name}
                       width={96}
                       height={82}
-                      loading="lazy"
                       decoding="async"
                     />
                   </div>
@@ -973,7 +972,7 @@ export default function OliveHomeStorefront({
                     src={brand.logo}
                     alt={`لوگوی ${brand.name}`}
                     className="olive-brand-logo-img"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                 </Link>
@@ -1013,7 +1012,7 @@ export default function OliveHomeStorefront({
                   src={partner.logo}
                   alt={`لوگوی شرکت ${partner.name}`}
                   className="olive-partner-logo-img"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
               </Link>

@@ -568,12 +568,12 @@ export default function ShoppingFlowHeader({ step }: { step?: ShoppingStep }) {
                   )}
                 </Link>
                 <Link
-                  href="/saved"
-                  className={`olive-nav-drawer-link ${pathname === "/saved" ? "is-active" : ""}`}
+                  href="/order-tracking"
+                  className={`olive-nav-drawer-link ${pathname === "/order-tracking" ? "is-active" : ""}`}
                   onClick={() => setMobileNavOpen(false)}
                 >
                   <Heart size={18} />
-                  <span>علاقه‌مندی‌ها و نشان‌شده‌ها</span>
+                  <span>پیگیری سفارش</span>
                   <ChevronLeft size={15} className="olive-nav-chevron" />
                 </Link>
                 <Link
@@ -582,7 +582,7 @@ export default function ShoppingFlowHeader({ step }: { step?: ShoppingStep }) {
                   onClick={() => setMobileNavOpen(false)}
                 >
                   <User size={18} />
-                  <span>حساب کاربری و پیگیری سفارش</span>
+                  <span>حساب کاربری و علاقه‌مندی‌ها</span>
                   <ChevronLeft size={15} className="olive-nav-chevron" />
                 </Link>
               </div>
@@ -620,10 +620,10 @@ export default function ShoppingFlowHeader({ step }: { step?: ShoppingStep }) {
             </div>
 
             <div className="olive-nav-drawer-foot">
-              <a href="tel:09129240775" className="olive-nav-drawer-call">
+              <a href="tel:09129240735" className="olive-nav-drawer-call">
                 <Phone size={16} />
                 <div>
-                  <strong>مشاوره و تماس مستقیم: ۰۹۱۲۹۲۴۰۷۷۵</strong>
+                  <strong>مشاوره و تماس مستقیم: ۰۹۱۲۹۲۴۰۷۳۵</strong>
                   <span>۹ تا ۱۸ تلفنی · ۲۴ ساعته آنلاین</span>
                 </div>
               </a>
