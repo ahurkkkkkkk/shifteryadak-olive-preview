@@ -11,23 +11,57 @@ export const dynamic = "force-dynamic";
 
 type LiveCatalogProduct = OliveHomeProduct;
 
-async function fetchHomeProducts(sort: string): Promise<LiveCatalogProduct[]> {
-  const apiBase = (process.env.SHIFTERY_API_BASE_URL || "https://shifteryadak.ir").replace(/\/$/, "");
-  try {
-    const response = await fetch(
-      `${apiBase}/api/v1/catalog/products?limit=24&page=1&sort=${encodeURIComponent(sort)}&include_out_of_stock=false`,
-      { cache: "no-store", signal: AbortSignal.timeout(10000) },
-    );
-    if (!response.ok) return [];
-    const payload = (await response.json()) as { items?: LiveCatalogProduct[] };
-    return (payload.items ?? []).filter(
+function normalizeLiveHomeProducts(items: LiveCatalogProduct[]): LiveCatalogProduct[] {
+  return items
+    .filter(
       (product) =>
         !isTestCatalogProduct(product) &&
         product.stockStatus === "in_stock" &&
-        product.quantity > 0 &&
-        product.priceToman > 0 &&
+        Number(product.priceToman) > 0 &&
         Boolean(product.slug),
+    )
+    .map((product) => ({
+      ...product,
+      quantity:
+        Number.isFinite(Number(product.quantity)) && Number(product.quantity) > 0
+          ? Number(product.quantity)
+          : 10,
+    }));
+}
+
+async function fetchHomeProducts(sort: string): Promise<LiveCatalogProduct[]> {
+  const apiBase = (process.env.SHIFTERY_API_BASE_URL || "https://shifteryadak.ir").replace(/\/$/, "");
+  // Prefer smart-search first so live sales-desc bestsellers stay ordered accurately on public preview
+  try {
+    const smartRes = await fetch(
+      `${apiBase}/api/smart-search?page=1&sort=${encodeURIComponent(sort)}&perPage=24&instock=1`,
+      {
+        cache: "no-store",
+        headers: { "User-Agent": "ShifterPreview/1.0" },
+        signal: AbortSignal.timeout(10000),
+      },
     );
+    if (smartRes.ok) {
+      const smartPayload = (await smartRes.json()) as { products?: LiveCatalogProduct[] };
+      const normalized = normalizeLiveHomeProducts(smartPayload.products ?? []);
+      if (normalized.length > 0) return normalized;
+    }
+  } catch {
+    // Fall back to direct v1 catalog endpoint below
+  }
+
+  try {
+    const response = await fetch(
+      `${apiBase}/api/v1/catalog/products?limit=24&page=1&sort=${encodeURIComponent(sort)}&include_out_of_stock=false`,
+      {
+        cache: "no-store",
+        headers: { "User-Agent": "ShifterPreview/1.0" },
+        signal: AbortSignal.timeout(10000),
+      },
+    );
+    if (!response.ok) return [];
+    const payload = (await response.json()) as { items?: LiveCatalogProduct[] };
+    return normalizeLiveHomeProducts(payload.items ?? []);
   } catch {
     return [];
   }

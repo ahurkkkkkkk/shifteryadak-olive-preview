@@ -48,9 +48,14 @@ export function formatPublicSku(sku?: string, id?: string): string {
 }
 
 function sanitizeProduct(product: DemoProduct): DemoProduct {
+  const normalizedQty =
+    product.stockStatus === "in_stock" && (!Number.isFinite(Number(product.quantity)) || Number(product.quantity) <= 0)
+      ? 10
+      : product.quantity;
   return {
     ...product,
     sku: formatPublicSku(product.sku, product.id),
+    quantity: normalizedQty,
   };
 }
 
@@ -251,7 +256,9 @@ export async function listCatalogWithMeta(
       page?: number;
       limit?: number;
     };
-    const rawItems = Array.isArray(payload.items) ? payload.items : demoProducts;
+    const rawItems = (Array.isArray(payload.items) ? payload.items : demoProducts).map(
+      sanitizeProduct,
+    );
     const filtered = filterCatalogProducts(rawItems, {
       bikeBrand: query.bikeBrand,
       bikeModel: query.bikeModel,

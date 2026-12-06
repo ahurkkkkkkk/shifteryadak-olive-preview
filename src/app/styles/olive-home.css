@@ -256,18 +256,18 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 6px 4px 10px;
+  padding: 8px 4px 12px;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .olive-circles-track {
     justify-content: flex-start;
   }
@@ -282,7 +282,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   background: transparent;
   border: 0;
   padding: 0;
@@ -290,7 +290,7 @@
   color: var(--ink);
   cursor: pointer;
   scroll-snap-align: start;
-  min-width: 78px;
+  min-width: 100px;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -299,15 +299,15 @@
 }
 
 .olive-circle-ring {
-  width: 74px;
-  height: 74px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
-  padding: 3px;
+  padding: 3.5px;
   background: linear-gradient(135deg, var(--olive-700) 0%, var(--olive-500) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px -8px rgba(51, 68, 32, 0.38);
+  box-shadow: 0 8px 20px -10px rgba(51, 68, 32, 0.42);
 }
 
 .olive-circle-item.is-story .olive-circle-ring {
@@ -323,12 +323,12 @@
   height: 100%;
   border-radius: 50%;
   background: #ffffff;
-  border: 2.5px solid #ffffff;
+  border: 3px solid #ffffff;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 8px;
 }
 
 .olive-circle-inner img {
@@ -346,7 +346,7 @@
 }
 
 .olive-circle-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   color: var(--ink);
   white-space: nowrap;
@@ -355,22 +355,27 @@
 
 @media (max-width: 640px) {
   .olive-circles-track {
-    gap: 10px;
+    gap: 12px;
   }
 
   .olive-circle-item {
-    min-width: 64px;
-    gap: 6px;
+    min-width: 82px;
+    gap: 7px;
   }
 
   .olive-circle-ring {
-    width: 58px;
-    height: 58px;
-    padding: 2.5px;
+    width: 76px;
+    height: 76px;
+    padding: 3px;
+  }
+
+  .olive-circle-inner {
+    border-width: 2.5px;
+    padding: 6px;
   }
 
   .olive-circle-label {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 }
 
@@ -558,42 +563,45 @@
 }
 
 /* ==========================================================================
-   4. TRUST STRIP (4 Features with Dividers)
+   4. TRUST STRIP (4 Individual Soft-Framed Cards)
    ========================================================================== */
 
 .olive-trust-strip {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 16px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .olive-trust-item {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
-  padding: 4px 10px;
+  padding: 15px 16px;
   position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(70, 90, 40, 0.13);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 22px -14px rgba(29, 37, 24, 0.16),
+    0 1px 3px rgba(29, 37, 24, 0.04);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.olive-trust-item:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 15%;
-  bottom: 15%;
-  width: 1px;
-  background: var(--border);
+.olive-trust-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(70, 90, 40, 0.26);
+  box-shadow: 0 12px 26px -14px rgba(51, 68, 32, 0.22);
 }
 
 .olive-trust-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
   background: var(--olive-lime-soft);
   color: var(--olive-700);
   display: inline-flex;
@@ -602,11 +610,16 @@
   flex-shrink: 0;
 }
 
+.olive-trust-copy {
+  min-width: 0;
+}
+
 .olive-trust-copy strong {
   display: block;
   font-size: 13px;
   font-weight: 850;
   color: var(--ink);
+  line-height: 1.45;
 }
 
 .olive-trust-copy span {
@@ -614,54 +627,52 @@
   font-size: 11.5px;
   color: var(--muted);
   margin-top: 2px;
+  line-height: 1.45;
 }
 
 @media (max-width: 1024px) {
   .olive-trust-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 10px;
-    padding: 14px;
+    gap: 10px;
   }
 
   .olive-trust-item {
-    justify-content: flex-start;
-    padding: 4px 6px;
-  }
-
-  .olive-trust-item:not(:last-child)::after {
-    display: none;
+    padding: 13px 12px;
+    border-radius: 15px;
   }
 }
 
 @media (max-width: 640px) {
   .olive-trust-strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding: 12px 6px;
-    gap: 4px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
   }
 
   .olive-trust-item {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    text-align: center;
-    gap: 6px;
-    padding: 4px 2px;
+    text-align: right;
+    gap: 9px;
+    padding: 11px 10px;
+    border-radius: 14px;
   }
 
   .olive-trust-icon {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
   }
 
   .olive-trust-copy strong {
-    font-size: 10px;
+    font-size: 11.5px;
     line-height: 1.4;
   }
 
   .olive-trust-copy span {
-    display: none;
+    display: block;
+    font-size: 10px;
+    line-height: 1.35;
   }
 }
 
@@ -1033,7 +1044,7 @@
 }
 
 /* ==========================================================================
-   8. BRANDS & PARTNER COMPANIES STRIPS
+   8. BRANDS & PARTNER COMPANIES STRIPS (Real Logos)
    ========================================================================== */
 
 .olive-brands-pill-bar {
@@ -1043,19 +1054,20 @@
   box-sizing: border-box;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 12px 44px;
+  border-radius: 22px;
+  padding: 14px 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   overflow-x: auto;
   scrollbar-width: none;
+  box-shadow: 0 8px 22px -16px rgba(29, 37, 24, 0.14);
 }
 
 @media (max-width: 1024px) {
   .olive-brands-pill-bar {
-    padding: 12px 16px;
+    padding: 12px 14px;
     justify-content: flex-start;
   }
 }
@@ -1065,51 +1077,94 @@
 }
 
 .olive-brand-chip {
-  flex: 1 0 auto;
+  flex: 1 0 112px;
+  height: 62px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: rgba(245, 246, 240, 0.55);
   text-decoration: none;
-  color: var(--ink);
-  font-weight: 900;
-  font-size: 15px;
-  letter-spacing: 0.03em;
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .olive-brand-chip:hover {
-  background: var(--olive-lime-soft);
+  background: var(--olive-tint);
+  border-color: var(--border-strong);
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px -12px rgba(51, 68, 32, 0.25);
+}
+
+.olive-brand-logo-img {
+  max-height: 44px;
+  max-width: 104px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .olive-partners-bar {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 18px 28px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .olive-partner-mark {
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.85;
-  transition: color 0.16s ease, opacity 0.16s ease;
+  height: 82px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid rgba(70, 90, 40, 0.13);
+  box-shadow: 0 8px 22px -14px rgba(29, 37, 24, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .olive-partner-mark:hover {
-  color: var(--olive-800);
-  opacity: 1;
+  transform: translateY(-3px);
+  border-color: var(--olive-600);
+  box-shadow: 0 14px 26px -14px rgba(51, 68, 32, 0.26);
+}
+
+.olive-partner-logo-img {
+  max-height: 58px;
+  max-width: 144px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .olive-partners-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 10px;
+    padding: 2px 2px 6px;
+  }
+
+  .olive-partners-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .olive-partner-mark {
+    flex: 0 0 132px;
+    height: 74px;
+    padding: 10px 12px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1120,17 +1175,32 @@
 
   .olive-brands-pill-bar {
     border-radius: 16px;
-    padding: 10px 12px;
+    padding: 10px 10px;
+    gap: 10px;
   }
 
   .olive-brand-chip {
-    font-size: 13px;
-    padding: 5px 10px;
+    flex: 0 0 92px;
+    height: 54px;
+    padding: 7px 10px;
+    border-radius: 12px;
   }
 
-  .olive-partners-bar {
-    padding: 12px 14px;
-    gap: 12px 18px;
+  .olive-brand-logo-img {
+    max-height: 36px;
+    max-width: 78px;
+  }
+
+  .olive-partner-mark {
+    flex: 0 0 116px;
+    height: 68px;
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .olive-partner-logo-img {
+    max-height: 48px;
+    max-width: 98px;
   }
 }
 

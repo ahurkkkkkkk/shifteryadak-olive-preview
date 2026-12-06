@@ -445,7 +445,20 @@ export async function GET(request: Request) {
       signal: AbortSignal.timeout(15000),
     });
     if (res.ok) {
-      const payload = await res.json();
+      const payload = (await res.json()) as Record<string, unknown>;
+      if (Array.isArray(payload.products)) {
+        payload.products = payload.products.map((entry: unknown) => {
+          if (!entry || typeof entry !== "object") return entry;
+          const item = entry as Record<string, unknown>;
+          const isInStock =
+            item.stockStatus === "in_stock" || item.stock_status === "in_stock";
+          const qty = Number(item.quantity ?? item.quantityAvailable ?? 0);
+          if (isInStock && (!Number.isFinite(qty) || qty <= 0)) {
+            return { ...item, quantity: 10, quantityAvailable: 10 };
+          }
+          return item;
+        });
+      }
       return NextResponse.json(payload, {
         status: 200,
         headers: { "Cache-Control": "no-store" },

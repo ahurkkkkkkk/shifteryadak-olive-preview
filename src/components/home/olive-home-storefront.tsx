@@ -295,16 +295,83 @@ const BIKE_FITMENT_OPTIONS: Array<{
 ];
 
 const FEATURED_BRANDS = [
-  { name: "HONDA", accent: "#c8102e", href: "/search?mfr=honda" },
-  { name: "YAMAHA", accent: "#1d4ed8", href: "/search?mfr=yamaha" },
-  { name: "TVS", accent: "#0f4c81", href: "/search?mfr=tvs" },
-  { name: "Kawasaki", accent: "#465a28", href: "/search?q=kawasaki" },
-  { name: "Benelli", accent: "#334420", href: "/search?mfr=benelli" },
-  { name: "BAJAJ", accent: "#1e3a8a", href: "/search?mfr=bajaj" },
-  { name: "KTM", accent: "#ea580c", href: "/search?q=ktm" },
+  {
+    name: "Honda",
+    labelFa: "هوندا",
+    logo: "/theme-olive/brands/honda.webp",
+    href: "/search?mfr=honda",
+  },
+  {
+    name: "Yamaha",
+    labelFa: "یاماها",
+    logo: "/theme-olive/brands/yamaha.webp",
+    href: "/search?mfr=yamaha",
+  },
+  {
+    name: "Suzuki",
+    labelFa: "سوزوکی",
+    logo: "/theme-olive/brands/suzuki.webp",
+    href: "/search?q=suzuki",
+  },
+  {
+    name: "Benelli",
+    labelFa: "بنلی",
+    logo: "/theme-olive/brands/benelli.webp",
+    href: "/search?mfr=benelli",
+  },
+  {
+    name: "Bajaj",
+    labelFa: "باجاج",
+    logo: "/theme-olive/brands/bajaj.webp",
+    href: "/search?mfr=bajaj",
+  },
+  {
+    name: "TVS",
+    labelFa: "تی‌وی‌اس",
+    logo: "/theme-olive/brands/tvs.webp",
+    href: "/search?mfr=tvs",
+  },
+  {
+    name: "Kawasaki",
+    labelFa: "کاوازاکی",
+    logo: "/theme-olive/brands/kawasaki.webp",
+    href: "/search?q=kawasaki",
+  },
+  {
+    name: "KTM",
+    labelFa: "کی‌تی‌ام",
+    logo: "/theme-olive/brands/ktm.webp",
+    href: "/search?q=ktm",
+  },
 ];
 
-const PARTNER_COMPANIES = ["MOTUL", "NGK", "DID", "brembo", "DENSO"];
+const PARTNER_COMPANIES = [
+  {
+    name: "Golden KH",
+    logo: "/theme-olive/partners/golden-kh.webp",
+    href: "/search?q=KH",
+  },
+  {
+    name: "Rapido",
+    logo: "/theme-olive/partners/rapido.webp",
+    href: "/search?q=rapido",
+  },
+  {
+    name: "Tekno",
+    logo: "/theme-olive/partners/tekno.webp",
+    href: "/search?q=tekno",
+  },
+  {
+    name: "Lion",
+    logo: "/theme-olive/partners/lion.webp",
+    href: "/search?q=lion",
+  },
+  {
+    name: "Cookma",
+    logo: "/theme-olive/partners/cookma.webp",
+    href: "/search?q=cookma",
+  },
+];
 
 const formatFa = (n: number) => new Intl.NumberFormat("fa-IR").format(n);
 
@@ -501,7 +568,7 @@ export default function OliveHomeStorefront({
                 >
                   <span className="olive-circle-ring">
                     <span className="olive-circle-inner">
-                      <MoreHorizontal size={24} color="#1D2518" aria-hidden="true" />
+                      <MoreHorizontal size={28} color="#1D2518" aria-hidden="true" />
                     </span>
                   </span>
                   <span className="olive-circle-label">{item.label}</span>
@@ -520,7 +587,7 @@ export default function OliveHomeStorefront({
                   <span className="olive-circle-ring">
                     <span className="olive-circle-inner">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.image} alt={item.label} width={64} height={64} />
+                      <img src={item.image} alt={item.label} width={84} height={84} />
                     </span>
                   </span>
                   <span className="olive-circle-label">{item.label}</span>
@@ -533,7 +600,7 @@ export default function OliveHomeStorefront({
                 <span className="olive-circle-ring">
                   <span className="olive-circle-inner">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.image} alt={item.label} width={64} height={64} />
+                    <img src={item.image} alt={item.label} width={84} height={84} />
                   </span>
                 </span>
                 <span className="olive-circle-label">{item.label}</span>
@@ -898,9 +965,17 @@ export default function OliveHomeStorefront({
                   key={brand.name}
                   href={brand.href}
                   className="olive-brand-chip"
-                  style={{ color: brand.accent }}
+                  title={`قطعات ${brand.labelFa} (${brand.name})`}
+                  aria-label={`قطعات موتورسیکلت ${brand.labelFa} (${brand.name})`}
                 >
-                  <span>{brand.name}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={brand.logo}
+                    alt={`لوگوی ${brand.name}`}
+                    className="olive-brand-logo-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </Link>
               ))}
             </div>
@@ -927,12 +1002,20 @@ export default function OliveHomeStorefront({
           <div className="olive-partners-bar">
             {PARTNER_COMPANIES.map((partner) => (
               <Link
-                key={partner}
-                href={`/search?q=${encodeURIComponent(partner)}`}
+                key={partner.name}
+                href={partner.href}
                 className="olive-partner-mark"
-                style={{ textDecoration: "none" }}
+                title={`محصولات شرکت ${partner.name}`}
+                aria-label={`محصولات شرکت ${partner.name}`}
               >
-                {partner}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={partner.logo}
+                  alt={`لوگوی شرکت ${partner.name}`}
+                  className="olive-partner-logo-img"
+                  loading="lazy"
+                  decoding="async"
+                />
               </Link>
             ))}
           </div>

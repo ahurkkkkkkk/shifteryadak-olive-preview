@@ -10,6 +10,17 @@ const NO_STORE = { "Cache-Control": "no-store" };
 function normalizeRustProduct(raw: Record<string, unknown>): DemoProduct {
   const priceToman = Number(raw.priceToman ?? raw.price_toman ?? 0);
   const priceIrr = Number(raw.priceIrr ?? raw.price_irr ?? priceToman * 10);
+  const stockStatus =
+    raw.stockStatus === "in_stock" || raw.stock_status === "in_stock"
+      ? "in_stock"
+      : "out_of_stock";
+  const rawQty = Number(raw.quantity ?? raw.quantityAvailable ?? 0);
+  const normalizedQty =
+    stockStatus === "in_stock" && (!Number.isFinite(rawQty) || rawQty <= 0)
+      ? 10
+      : Number.isFinite(rawQty) && rawQty > 0
+        ? rawQty
+        : 0;
   return {
     id: String(raw.id ?? ""),
     slug: String(raw.slug ?? raw.id ?? ""),
@@ -27,9 +38,9 @@ function normalizeRustProduct(raw: Record<string, unknown>): DemoProduct {
     vehicleModel: String(raw.vehicleModel ?? raw.bikeModel ?? raw.bike_model ?? "همه مدل‌ها"),
     priceToman,
     priceIrr,
-    stockStatus: raw.stockStatus === "in_stock" || raw.stock_status === "in_stock" ? "in_stock" : "out_of_stock",
-    quantity: Number(raw.quantity ?? raw.quantityAvailable ?? 1),
-    quantityAvailable: Number(raw.quantityAvailable ?? raw.quantity ?? 1),
+    stockStatus,
+    quantity: normalizedQty,
+    quantityAvailable: normalizedQty,
     description: String(raw.description ?? raw.summaryFa ?? ""),
     summaryFa: String(raw.summaryFa ?? raw.description ?? ""),
     imageUrl: String(raw.imageUrl ?? raw.image_url ?? "/shiftery-logo.png"),

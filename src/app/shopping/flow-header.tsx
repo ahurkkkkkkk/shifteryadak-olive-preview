@@ -9,14 +9,20 @@ import {
   Check,
   ChevronLeft,
   Grid,
+  Headset,
+  Heart,
+  HelpCircle,
   Home,
   Layers,
   Menu,
   PackageSearch,
+  Phone,
+  RefreshCw,
   Search,
   ShoppingCart,
   Store,
   User,
+  Wrench,
   X,
 } from "lucide-react";
 import { liveCategories } from "@shiftery/contracts";
@@ -77,10 +83,20 @@ function normalizeStoreCategory(value: unknown): StoreCategory | null {
   };
 }
 
+const QUICK_MOBILE_CATEGORIES: Array<{ label: string; href: string }> = [
+  { label: "قطعات موتوری", href: "/product-category/motorcycle-engine-parts" },
+  { label: "لنت و ترمز", href: "/product-category/motorcycle-brake-safety" },
+  { label: "کلاه ایمنی", href: "/product-category/motorcycle-helmets" },
+  { label: "باتری و برق", href: "/product-category/motorcycle-electrical-system" },
+  { label: "روغن و مصرفی", href: "/product-category/motorcycle-consumables-service" },
+  { label: "لاستیک موتور", href: "/product-category/motorcycle-wheels-tires" },
+];
+
 export default function ShoppingFlowHeader({ step }: { step?: ShoppingStep }) {
   const pathname = usePathname() || "";
   const activeIndex = step ? steps.findIndex((item) => item.id === step) : -1;
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [catSearch, setCatSearch] = useState("");
   const [categories, setCategories] = useState<StoreCategory[]>([]);
   const [categoriesLoading, setCategoriesLoading] = useState(false);
@@ -94,10 +110,25 @@ export default function ShoppingFlowHeader({ step }: { step?: ShoppingStep }) {
     : "۰";
 
   useEffect(() => {
-    const openHandler = () => setDrawerOpen(true);
+    const openHandler = () => {
+      setMobileNavOpen(false);
+      setDrawerOpen(true);
+    };
     window.addEventListener("shifter:open-categories-drawer", openHandler);
     return () => window.removeEventListener("shifter:open-categories-drawer", openHandler);
   }, []);
+
+  useEffect(() => {
+    if (!mobileNavOpen && !drawerOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileNavOpen(false);
+        setDrawerOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileNavOpen, drawerOpen]);
 
   const megaGroups = useMemo(() => {
     const preferredGroups = [
@@ -245,8 +276,9 @@ export default function ShoppingFlowHeader({ step }: { step?: ShoppingStep }) {
           <button
             type="button"
             className="shifter-tool-button shifter-mobile-menu-button"
-            aria-label="باز کردن منوی دسته‌بندی"
-            onClick={() => setDrawerOpen(true)}
+            aria-label="باز کردن منوی اصلی سایت"
+            aria-expanded={mobileNavOpen}
+            onClick={() => setMobileNavOpen(true)}
           >
             <Menu size={20} aria-hidden="true" />
           </button>
@@ -381,6 +413,224 @@ export default function ShoppingFlowHeader({ step }: { step?: ShoppingStep }) {
           <span>حساب کاربری</span>
         </Link>
       </nav>
+
+      {mobileNavOpen ? (
+        <div
+          className="olive-nav-drawer-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="منوی اصلی شیفتر یدک"
+          onClick={() => setMobileNavOpen(false)}
+        >
+          <aside
+            className="olive-nav-drawer"
+            dir="rtl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="olive-nav-drawer-head">
+              <Link
+                href="/"
+                className="olive-nav-drawer-brand"
+                onClick={() => setMobileNavOpen(false)}
+              >
+                <span className="shifter-brand-logo-wrap">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/shiftery-logo.png" alt="شیفتر یدک" width={30} height={30} />
+                </span>
+                <div>
+                  <strong>شیفتر یدک</strong>
+                  <span>فروشگاه قطعات اصلی موتورسیکلت</span>
+                </div>
+              </Link>
+              <button
+                type="button"
+                className="olive-nav-drawer-close"
+                aria-label="بستن منوی اصلی"
+                onClick={() => setMobileNavOpen(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form
+              className="olive-nav-drawer-search"
+              action="/search"
+              method="get"
+              role="search"
+              onSubmit={() => setMobileNavOpen(false)}
+            >
+              <input
+                type="search"
+                name="q"
+                placeholder="نام قطعه، مدل موتور یا کد فنی..."
+                aria-label="جستجوی قطعه"
+              />
+              <button type="submit" aria-label="جستجو">
+                <Search size={16} />
+              </button>
+            </form>
+
+            <div className="olive-nav-drawer-scroll">
+              <div className="olive-nav-drawer-group">
+                <span className="olive-nav-drawer-label">دسترسی سریع</span>
+                <Link
+                  href="/"
+                  className={`olive-nav-drawer-link ${pathname === "/" ? "is-active" : ""}`}
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <Home size={18} />
+                  <span>صفحه اصلی</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+                <Link
+                  href="/shop"
+                  className={`olive-nav-drawer-link ${isShopActive ? "is-active" : ""}`}
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <Store size={18} />
+                  <span>فروشگاه کامل قطعات</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+                <Link
+                  href="/search"
+                  className={`olive-nav-drawer-link ${pathname === "/search" ? "is-active" : ""}`}
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <PackageSearch size={18} />
+                  <span>قطعه‌یاب هوشمند و مدل موتور</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+                <Link
+                  href="/fitment"
+                  className={`olive-nav-drawer-link ${pathname === "/fitment" ? "is-active" : ""}`}
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <Wrench size={18} />
+                  <span>جدول تناسب فنی قطعات</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+                <button
+                  type="button"
+                  className="olive-nav-drawer-link is-accent"
+                  onClick={() => {
+                    setMobileNavOpen(false);
+                    window.dispatchEvent(new CustomEvent("shifter:open-visual-search"));
+                  }}
+                >
+                  <Camera size={18} />
+                  <span>جستجوی تصویری قطعه با دوربین</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </button>
+              </div>
+
+              <div className="olive-nav-drawer-group">
+                <div className="olive-nav-drawer-label-row">
+                  <span className="olive-nav-drawer-label">دسته‌بندی محصولات</span>
+                  <button
+                    type="button"
+                    className="olive-nav-drawer-allcats"
+                    onClick={() => {
+                      setMobileNavOpen(false);
+                      setDrawerOpen(true);
+                    }}
+                  >
+                    <Layers size={13} />
+                    <span>مشاهده همه دسته‌ها</span>
+                  </button>
+                </div>
+                <div className="olive-nav-drawer-cat-chips">
+                  {QUICK_MOBILE_CATEGORIES.map((cat) => (
+                    <Link
+                      key={cat.href}
+                      href={cat.href}
+                      className="olive-nav-drawer-cat-chip"
+                      onClick={() => setMobileNavOpen(false)}
+                    >
+                      {cat.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="olive-nav-drawer-group">
+                <span className="olive-nav-drawer-label">خرید و حساب کاربری</span>
+                <Link
+                  href="/cart"
+                  className={`olive-nav-drawer-link ${pathname === "/cart" ? "is-active" : ""}`}
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <ShoppingCart size={18} />
+                  <span>سبد خرید</span>
+                  {cartCount > 0 ? (
+                    <span className="olive-nav-drawer-badge">{formattedCartCount}</span>
+                  ) : (
+                    <ChevronLeft size={15} className="olive-nav-chevron" />
+                  )}
+                </Link>
+                <Link
+                  href="/saved"
+                  className={`olive-nav-drawer-link ${pathname === "/saved" ? "is-active" : ""}`}
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <Heart size={18} />
+                  <span>علاقه‌مندی‌ها و نشان‌شده‌ها</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+                <Link
+                  href="/account"
+                  className={`olive-nav-drawer-link ${pathname === "/account" ? "is-active" : ""}`}
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <User size={18} />
+                  <span>حساب کاربری و پیگیری سفارش</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+              </div>
+
+              <div className="olive-nav-drawer-group">
+                <span className="olive-nav-drawer-label">پشتیبانی و راهنما</span>
+                <Link
+                  href={infoPageHref("contact")}
+                  className="olive-nav-drawer-link"
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <Headset size={18} />
+                  <span>تماس با ما</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+                <Link
+                  href={infoPageHref("returns")}
+                  className="olive-nav-drawer-link"
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <RefreshCw size={18} />
+                  <span>شرایط بازگشت و اصالت کالا</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+                <Link
+                  href={infoPageHref("faq")}
+                  className="olive-nav-drawer-link"
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  <HelpCircle size={18} />
+                  <span>پرسش‌های متداول</span>
+                  <ChevronLeft size={15} className="olive-nav-chevron" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="olive-nav-drawer-foot">
+              <a href="tel:09129240775" className="olive-nav-drawer-call">
+                <Phone size={16} />
+                <div>
+                  <strong>مشاوره و تماس مستقیم: ۰۹۱۲۹۲۴۰۷۷۵</strong>
+                  <span>۹ تا ۱۸ تلفنی · ۲۴ ساعته آنلاین</span>
+                </div>
+              </a>
+            </div>
+          </aside>
+        </div>
+      ) : null}
 
       {drawerOpen ? (
         <div
